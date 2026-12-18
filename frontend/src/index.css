@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Official NAGOMI Palette Mapping */
+    --nagomi-brown: #593A2B;
+    --nagomi-cream: #F5EBDD;
+    --nagomi-wine: #722F37;
+    --nagomi-espresso: #30251F;
+    --nagomi-warm-white: #FFFCF7;
+
+    /* shadcn/ui semantic tokens derived strictly from official palette */
+    --background: 35 55% 91%;         /* #F5EBDD Secondary Cream */
+    --foreground: 21 22% 15%;         /* #30251F Text Dark Espresso */
+    --card: 37 100% 98%;              /* #FFFCF7 Surface Warm White */
+    --card-foreground: 21 22% 15%;
+    --popover: 37 100% 98%;
+    --popover-foreground: 21 22% 15%;
+    --primary: 20 35% 26%;            /* #593A2B Primary Brown */
+    --primary-foreground: 37 100% 98%;/* #FFFCF7 */
+    --secondary: 35 55% 91%;          /* #F5EBDD */
+    --secondary-foreground: 21 22% 15%;
+    --muted: 34 38% 86%;
+    --muted-foreground: 21 18% 36%;
+    --accent: 353 42% 32%;            /* #722F37 Accent Red Wine */
+    --accent-foreground: 37 100% 98%;
+    --destructive: 353 42% 32%;       /* #722F37 */
+    --destructive-foreground: 37 100% 98%;
+    --border: 27 24% 80%;
+    --input: 27 24% 78%;
+    --ring: 353 42% 32%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: #F5EBDD;
+    color: #30251F;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle scrollbars matching NAGOMI palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(89, 58, 43, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(89, 58, 43, 0.45);
+}
+
+/* Markdown & syntax highlight styling inside chat surface */
+.nagomi-prose {
+  color: #30251F;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.nagomi-prose p {
+  margin-bottom: 0.75rem;
+}
+
+.nagomi-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.nagomi-prose h1,
+.nagomi-prose h2,
+.nagomi-prose h3,
+.nagomi-prose h4 {
+  color: #30251F;
+  font-weight: 600;
+  margin-top: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.nagomi-prose h1 { font-size: 1.25rem; }
+.nagomi-prose h2 { font-size: 1.125rem; }
+.nagomi-prose h3 { font-size: 1rem; }
+
+.nagomi-prose ul,
+.nagomi-prose ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+}
+
+.nagomi-prose ul {
+  list-style-type: disc;
+}
+
+.nagomi-prose ol {
+  list-style-type: decimal;
+}
+
+.nagomi-prose li {
+  margin-bottom: 0.25rem;
+}
+
+.nagomi-prose blockquote {
+  border-left: 3px solid #722F37;
+  padding-left: 0.875rem;
+  margin: 0.75rem 0;
+  color: #593A2B;
+  font-style: italic;
+}
+
+.nagomi-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.nagomi-prose th,
+.nagomi-prose td {
+  border: 1px solid rgba(89, 58, 43, 0.22);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.nagomi-prose th {
+  background-color: #F5EBDD;
+  color: #30251F;
+  font-weight: 600;
+}
+
+.nagomi-prose code:not(pre code) {
+  background-color: rgba(89, 58, 43, 0.1);
+  color: #722F37;
+  padding: 0.125rem 0.35rem;
+  border-radius: 0.35rem;
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.nagomi-prose pre {
+  background-color: #30251F;
+  color: #FFFCF7;
+  border-radius: 0.65rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.nagomi-prose a {
+  color: #722F37;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Highlight.js warm espresso token palette */
+.nagomi-prose .hljs-keyword,
+.nagomi-prose .hljs-selector-tag {
+  color: #F5EBDD;
+  font-weight: 600;
+}
+
+.nagomi-prose .hljs-string,
+.nagomi-prose .hljs-attr {
+  color: #E7C29B;
+}
+
+.nagomi-prose .hljs-comment {
+  color: #A89487;
+  font-style: italic;
+}
+
+.nagomi-prose .hljs-number,
+.nagomi-prose .hljs-literal {
+  color: #E5989B;
+}
+
+.nagomi-prose .hljs-title,
+.nagomi-prose .hljs-function {
+  color: #F3D5B5;
+}
